@@ -8,7 +8,6 @@
 This repository provides code for the paper *What Scales in Cross-Entropy Scaling Law?*.  
 It contains scripts to evaluate language models, decompose cross-entropy into interpretable components, and reproduce the scaling and training-dynamics analyses in the paper.
 
----
 
 ## Data Preparation
 
@@ -28,7 +27,6 @@ local_dataset/pile-uncopyrighted/
 
 Other datasets (Wikipedia, BookCorpus, CodeParrot, etc.) are loaded directly from HuggingFace Hub.  
 
----
 
 ## Repository Layout
 ```
@@ -48,7 +46,6 @@ Other datasets (Wikipedia, BookCorpus, CodeParrot, etc.) are loaded directly fro
     └── prepare_trace.sh    # Pythia-70M @ 32k (Wiki) → confidence.ipynb
 ```
 
----
 
 ## Usage
 
@@ -77,7 +74,6 @@ This script produces token-level **ground-truth ranks** and **cross-entropy valu
 - `--ckpt` : Model checkpoint (for training-step checkpoints)  
 - `--device_map_auto` : If set, use `device_map="auto"`  
 
----
 
 ### 2. Run Score Observations (confidence analysis)
 ```bash
@@ -94,9 +90,8 @@ python observe_score.py \
 This script computes **full softmax scores for all tokens** (not just ground-truth).  
 Used in **confidence.ipynb** (Fig.5).  
 
----
 
-## Supported Datasets
+### 3. Supported Datasets
 
 Set `--dataset_name` to one of the following:
 
@@ -109,7 +104,7 @@ Set `--dataset_name` to one of the following:
 - **Math**: `EleutherAI/hendrycks_math/algebra` (other subsets available)
 - **Law/Regulations**: `twang2218/chinese-law-and-regulations`, `HFforLegal/laws/fr`
 - **Other demos**: `vicgalle/alpaca-gpt4`, `roneneldan/TinyStories`
----
+
 
 ## Reproducing Paper Figures
 
@@ -117,7 +112,6 @@ Set `--dataset_name` to one of the following:
 - **Training dynamics (Fig.3, Fig.4, Fig.6)** → run `scripts/prepare_ckpt.sh`, then `analysis/metrics_evolve.ipynb`  
 - **Confidence (Fig.5)** → run `scripts/prepare_trace.sh`, then `analysis/confidence.ipynb`  
 
----
 
 ## Citation (anonymous for review)
 ```bibtex
@@ -129,4 +123,3 @@ Set `--dataset_name` to one of the following:
 }
 ```
 
----
