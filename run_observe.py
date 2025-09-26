@@ -196,11 +196,7 @@ def observe(
 
 
 def load_different_datasets(dataset_name, model_name, dataset_local_dir=None):
-    if dataset_name == "bookcorpus/bookcorpus":
-        data = load_dataset(dataset_name)['train']
-        max_length = 100
-        field_key = "text"
-    elif dataset_name.startswith("allenai/c4"): # like "allenai/c4/en"
+    if dataset_name.startswith("allenai/c4"): # like "allenai/c4/en"
         language = dataset_name.split("/")[-1]
         if language == "en":
             data_files = {"validation": os.path.join(dataset_local_dir, "en/c4-validation.*.json.gz")}
@@ -209,23 +205,6 @@ def load_different_datasets(dataset_name, model_name, dataset_local_dir=None):
         data = load_dataset(dataset_local_dir, data_files=data_files, split="validation")
         field_key = "text"
         max_length = 2000
-    elif dataset_name == "codeparrot/codeparrot-clean-valid":
-        data = load_dataset(dataset_name)['train']
-        max_length = 6000
-        field_key = "content"
-    elif dataset_name.startswith("EleutherAI/hendrycks_math"):
-        subset = dataset_name.split("/")[-1]
-        data = load_dataset("EleutherAI/hendrycks_math", subset, split="test")
-        field_key = ["problem", "solution"]
-        max_length = 1000
-    elif dataset_name.startswith("twang2218/chinese-law-and-regulations"):
-        data = load_dataset("twang2218/chinese-law-and-regulations")['train']
-        field_key = "content"
-        max_length = 10000
-    elif dataset_name == "vicgalle/alpaca-gpt4":
-        data = load_dataset(dataset_name)['train']
-        field_key = ["instruction", "input", "output"]
-        max_length = 500
     elif dataset_name.startswith("wikimedia/wikipedia"):
         subset = dataset_name.split("/")[-1]
         data = load_dataset("wikimedia/wikipedia", subset, split="train")
@@ -244,6 +223,27 @@ def load_different_datasets(dataset_name, model_name, dataset_local_dir=None):
         print(f"Loaded {len(data)} samples from {subset}")
         field_key = "text"
         max_length = max_length_map[subset]
+    elif dataset_name == "bookcorpus/bookcorpus":
+        data = load_dataset(dataset_name)['train']
+        max_length = 100
+        field_key = "text"
+    elif dataset_name == "codeparrot/codeparrot-clean-valid":
+        data = load_dataset(dataset_name)['train']
+        max_length = 6000
+        field_key = "content"
+    elif dataset_name.startswith("EleutherAI/hendrycks_math"):
+        subset = dataset_name.split("/")[-1]
+        data = load_dataset("EleutherAI/hendrycks_math", subset, split="test")
+        field_key = ["problem", "solution"]
+        max_length = 1000
+    elif dataset_name.startswith("twang2218/chinese-law-and-regulations"):
+        data = load_dataset("twang2218/chinese-law-and-regulations")['train']
+        field_key = "content"
+        max_length = 10000
+    elif dataset_name == "vicgalle/alpaca-gpt4":
+        data = load_dataset(dataset_name)['train']
+        field_key = ["instruction", "input", "output"]
+        max_length = 500
     elif dataset_name.startswith("HFforLegal/laws"):
         language = dataset_name.split("/")[-1]
         max_length_map = {"fr": 1000}

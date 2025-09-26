@@ -1,5 +1,5 @@
 model_name="EleutherAI/pythia-70m"
-for dataset in "wikimedia/wikipedia/20231101.en" "allenai/c4/en" 
+for dataset in "wikimedia/wikipedia/20231101.en"
 do
 echo $dataset
 
